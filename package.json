@@ -37,7 +37,7 @@
     "prepare": "npm run build",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "node --test dist/test/*.test.js",
+    "test": "node --test dist/test/compose-parse.test.js dist/test/docker.test.js dist/test/env-diff.test.js dist/test/logs.test.js dist/test/safety.test.js dist/test/mcp-e2e.test.js",
     "check": "npm run build && npm test"
   },
   "keywords": [
