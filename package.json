@@ -1,0 +1,64 @@
+{
+  "name": "dev-stack-mcp",
+  "version": "0.1.0",
+  "description": "Local Docker Compose & dev stack orchestrator MCP server: structured service health, deduplicated & redacted logs, port checks, and secret-safe .env diffing",
+  "author": "Mkhitar Abrahamyan",
+  "homepage": "https://github.com/mkhitar-abrahamyan/dev-stack-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mkhitar-abrahamyan/dev-stack-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mkhitar-abrahamyan/dev-stack-mcp/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lib": {
+      "types": "./dist/lib.d.ts",
+      "default": "./dist/lib.js"
+    }
+  },
+  "bin": {
+    "dev-stack-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/test",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist/test/*.test.js",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "docker",
+    "docker-compose",
+    "dev-stack",
+    "logs",
+    "env"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
